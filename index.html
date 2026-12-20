@@ -22,13 +22,40 @@ h1{font-size:2.3rem;line-height:1.2;margin:.3em 0 .2em}
 h2{font-size:1.4rem;margin:2em 0 .4em}
 img{max-width:100%;height:auto;display:block;margin:0 auto}
 figure{margin:2em 0}
+.stage figcaption{position:relative;height:2.4em;margin-top:.8em;text-align:center;font-size:1.35rem;font-weight:bold}
+.stage figcaption span{position:absolute;inset:0;transition:opacity 1s}
+.frame{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.wing,.base{transition:none}
+/* default (no JS / reduced motion): finished winged image */
+.wing{opacity:0}
+.final{opacity:1}
+.t1{opacity:0}.t2{opacity:1}
+.stage.anim .final{opacity:0}
+.stage.anim .t1{opacity:1}.stage.anim .t2{opacity:0}
+.stage.anim .wl{transform:translate(-70%,-30%) rotate(-25deg);transform-origin:48% 52%}
+.stage.anim .wr{transform:translate(70%,-35%) rotate(25deg);transform-origin:55% 49%}
+.stage.anim .wing{opacity:0}
+.stage.go .wing{opacity:1;transform:none;transition:transform 2s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.stage.go .final{opacity:1;transition:opacity 1s 2s}
+.stage.go .t1{opacity:0}.stage.go .t2{opacity:1}
+.stage.go figcaption span{transition:opacity 1s 1.6s}
+@media (prefers-reduced-motion:reduce){.stage *{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <h1>AI&#x27;s Biggest Winners Won&#x27;t Be 25</h1>
 <p class="sub">They&#x27;ll be the people young founders pull out their phones to record.</p>
-<figure><img src="img/scorpion-wings.png" alt="A scorpion with wings" width="1024" height="1024"></figure>
+<figure class="stage" id="stage">
+<div class="frame">
+<img class="base" src="img/scorpion-nowings.png" alt="A scorpion with wings" width="1024" height="1024">
+<img class="wing wl" src="img/wing-left.png" alt="" aria-hidden="true">
+<img class="wing wr" src="img/wing-right.png" alt="" aria-hidden="true">
+<img class="final" src="img/scorpion-wings.png" alt="" aria-hidden="true">
+</div>
+<figcaption><span class="t1">This is your experience.</span><span class="t2">This is your experience on AI.</span></figcaption>
+</figure>
 <p>I'd sit down with young founders excited about AI, and in about 90 minutes we'd cover go-to-market, early financing, demand creation and how all of it feeds product development, up and down and back again. Partway through, they'd look startled and reach for their phones to record it.</p>
 <p>It took me a while to see it wasn't about me. It was about what decades of experience sound like to someone who hasn't lived them yet. If you've sat on a board, run a company or spent a career watching how the parts of a business fit together, you sound like that too.</p>
 <h2>The glide path</h2>
@@ -70,5 +97,17 @@ figure{margin:2em 0}
 <p>The young founders already know what your 90 minutes are worth. That's why they're recording.</p>
 <p>I'd welcome your reactions, pushback and ideas. We're in this together.</p>
 </main>
+<script>
+(function(){
+var st=document.getElementById('stage');
+if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+st.classList.add('anim');
+var io=new IntersectionObserver(function(e){
+ if(!e[0].isIntersecting)return;io.disconnect();
+ setTimeout(function(){st.classList.add('go')},1800);
+},{threshold:.6});
+io.observe(st);
+})();
+</script>
 </body>
 </html>
