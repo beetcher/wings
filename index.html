@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI&#x27;s Biggest Winners Won&#x27;t Be 25</title>
+<title>AI&#x27;s Biggest Winners Won&#x27;t Be 25-Year-Old Entrepreneurial Wizards.</title>
 <meta name="description" content="They&#x27;ll be the people young founders pull out their phones to record.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="AI&#x27;s Biggest Winners Won&#x27;t Be 25">
+<meta property="og:title" content="AI&#x27;s Biggest Winners Won&#x27;t Be 25-Year-Old Entrepreneurial Wizards.">
 <meta property="og:description" content="They&#x27;ll be the people young founders pull out their phones to record.">
 <meta property="og:url" content="https://wings.beetcher.com/">
 <meta property="og:image" content="https://wings.beetcher.com/img/scorpion-wings-caption.png">
@@ -26,30 +26,33 @@ img{max-width:100%;height:auto;display:block;margin:0 auto}
 .frame{box-shadow:0 6px 22px rgba(90,55,25,.3)}
 main::after{content:"";display:block;height:10px;margin-top:3em;border-radius:5px;background:linear-gradient(90deg,#c2623a 33%,#2c5a38 33% 66%,#1f9fa6 66%)}
 figure{margin:2em 0}
-.stage figcaption{position:relative;height:2.4em;margin-top:.8em;text-align:center;font-size:1.35rem;font-weight:bold}
-.stage figcaption span{position:absolute;inset:0;transition:opacity 1s}
-.frame{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px}
+.stage{position:relative;--w:min(640px,calc(100vw - 40px),max(280px,calc(100svh - 340px)));padding-bottom:3.2em}
+.frame{position:relative;width:var(--w);aspect-ratio:1;overflow:hidden;border-radius:4px;margin:0 auto}
 .frame img{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.wing,.base{transition:none}
-/* default (no JS / reduced motion): finished winged image */
-.wing{opacity:0}
-.final{opacity:1}
-.t1{opacity:0}.t2{opacity:1}
+.cap{position:absolute;left:50%;top:calc(var(--w) + .7em);transform:translateX(-50%);margin:0;display:grid;width:max-content;max-width:100%;text-align:center;font-size:1.35rem;font-weight:bold;color:#2e281f;padding:.3em .8em;border-radius:2em;background:transparent}
+.cap span{grid-area:1/1}
+/* finished state (default: no JS / reduced motion) */
+.wing{opacity:0}.final{opacity:1}
+.cap .a{opacity:0}.cap .b{opacity:1}
+/* start state */
 .stage.anim .final{opacity:0}
-.stage.anim .t1{opacity:1}.stage.anim .t2{opacity:0}
+.stage.anim .cap{top:calc(var(--w)*.36);color:#fff;background:rgba(30,22,12,.55);text-shadow:0 1px 3px #000}
+.stage.anim .cap .a{opacity:1}.stage.anim .cap .b{opacity:0}
 .stage.anim .wl{transform:translate(-70%,-30%) rotate(-25deg);transform-origin:48% 52%}
 .stage.anim .wr{transform:translate(70%,-35%) rotate(25deg);transform-origin:55% 49%}
-.stage.anim .wing{opacity:0}
-.stage.go .wing{opacity:1;transform:none;transition:transform 2s cubic-bezier(.2,.8,.2,1),opacity .8s}
-.stage.go .final{opacity:1;transition:opacity 1s 2s}
-.stage.go .t1{opacity:0}.stage.go .t2{opacity:1}
-.stage.go figcaption span{transition:opacity 1s 1.6s}
+/* 3s: text becomes "on AI" */
+.stage.anim.ai .cap span{transition:opacity .5s}
+.stage.anim.ai .cap .a{opacity:0}.stage.anim.ai .cap .b{opacity:1}
+/* 5s: drift down, wings fly in */
+.stage.anim.go .cap{top:calc(var(--w) + .7em);color:#2e281f;background:transparent;text-shadow:none;transition:top 1s ease-in-out,color 1s,background 1s,text-shadow 1s}
+.stage.anim.go .wing{opacity:1;transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.stage.anim.go .final{opacity:1;transition:opacity .6s 1s}
 @media (prefers-reduced-motion:reduce){.stage *{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>AI&#x27;s Biggest Winners Won&#x27;t Be 25</h1>
+<h1>AI&#x27;s Biggest Winners Won&#x27;t Be 25-Year-Old Entrepreneurial Wizards.</h1>
 <p class="sub">They&#x27;ll be the people young founders pull out their phones to record.</p>
 <figure class="stage" id="stage">
 <div class="frame">
@@ -58,7 +61,7 @@ figure{margin:2em 0}
 <img class="wing wr" src="img/wing-right.png" alt="" aria-hidden="true">
 <img class="final" src="img/scorpion-wings.png" alt="" aria-hidden="true">
 </div>
-<figcaption><span class="t1">This is your experience.</span><span class="t2">This is your experience on AI.</span></figcaption>
+<p class="cap"><span class="a">This is your decades of experience.</span><span class="b">This is your experience on AI.</span></p>
 </figure>
 <p>I'd sit down with young founders excited about AI, and in about 90 minutes we'd cover go-to-market, early financing, demand creation and how all of it feeds product development, up and down and back again. Partway through, they'd look startled and reach for their phones to record it.</p>
 <p>It took me a while to see it wasn't about me. It was about what decades of experience sound like to someone who hasn't lived them yet. If you've sat on a board, run a company or spent a career watching how the parts of a business fit together, you sound like that too.</p>
@@ -104,13 +107,10 @@ figure{margin:2em 0}
 <script>
 (function(){
 var st=document.getElementById('stage');
-if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 st.classList.add('anim');
-var io=new IntersectionObserver(function(e){
- if(!e[0].isIntersecting)return;io.disconnect();
- setTimeout(function(){st.classList.add('go')},1800);
-},{threshold:.6});
-io.observe(st);
+setTimeout(function(){st.classList.add('ai')},3000);
+setTimeout(function(){st.classList.add('go')},5000);
 })();
 </script>
 </body>
