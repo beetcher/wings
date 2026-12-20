@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI&#x27;s Biggest Winners Won&#x27;t Be 25-Year-Old Entrepreneurial Wizards.</title>
 <meta name="description" content="They&#x27;ll be the people young founders pull out their phones to record.">
 <meta property="og:type" content="article">
@@ -29,6 +29,14 @@ main>.pq-r{left:calc(50% + 344px);border-left:3px solid #1f9fa6;padding-left:14p
 }
 main>.banner{max-width:none;width:100%;padding:0;margin-left:0!important;margin-right:0!important}
 @media (max-width:600px){body{padding:0}main{width:100%;border-radius:0;box-shadow:none}}
+.pin{display:none}
+@media (max-width:1099px){
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.pin{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;box-sizing:border-box;background:#2c5a38;color:#f8f0dd;border-top:3px solid #1f9fa6;padding:11px 46px calc(11px + env(safe-area-inset-bottom)) 16px;font:italic 1rem/1.4 Georgia,serif;box-shadow:0 -4px 16px rgba(30,20,10,.35);transform:translateY(120%);visibility:hidden;transition:transform .5s ease-out,visibility 0s .5s}
+.pin.show{transform:none;visibility:visible;transition:transform .5s ease-out}
+.pin button{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;background:none;color:#f8f0dd;font:28px/1 Arial,sans-serif;cursor:pointer}
+}
+@media (prefers-reduced-motion:reduce){.pin,.pin.show{transition:none!important}}
 h1{font-size:2.3rem;line-height:1.2;margin:.3em 0 .2em;color:#2c5a38}
 .sub{font-style:italic;font-size:1.2rem;color:#7a3b22;margin:0 0 1.5em}
 h2{font-size:1.4rem;margin:2em 0 .5em;color:#2c5a38;padding-bottom:.25em;border-bottom:3px solid #1f9fa6;background:linear-gradient(90deg,#c2623a 0,#c2623a 46px,transparent 46px) bottom/100% 3px no-repeat;border-image:none}
@@ -121,6 +129,7 @@ figure{margin:2em 0}
 <p>The young founders already know what your 90 minutes are worth. That's why they're recording.</p>
 <p>I'd welcome your reactions, pushback and ideas. We're in this together.</p>
 </main>
+<div class="pin" id="pin" role="note"><span>A young person couldn't have done it with AI, and I couldn't have done it without AI.</span><button type="button" aria-label="Close quote" id="pinx">&times;</button></div>
 <script>
 (function(){
 var st=document.getElementById('stage');
@@ -128,6 +137,21 @@ if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 st.classList.add('anim');
 setTimeout(function(){st.classList.add('ai')},3000);
 setTimeout(function(){st.classList.add('go')},5000);
+})();
+
+(function(){
+var pin=document.getElementById('pin');
+if(!pin||!matchMedia('(max-width:1099px)').matches)return;
+var gone=false,y0=0,t;
+function hide(){if(gone)return;gone=true;clearTimeout(t);removeEventListener('scroll',onS);pin.classList.remove('show')}
+function onS(){if(Math.abs(scrollY-y0)>24)hide()}
+document.getElementById('pinx').addEventListener('click',hide);
+setTimeout(function(){
+ if(gone)return;
+ y0=scrollY;pin.classList.add('show');
+ addEventListener('scroll',onS,{passive:true});
+ t=setTimeout(hide,6000);
+},6800);
 })();
 </script>
 </body>
