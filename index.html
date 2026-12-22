@@ -41,6 +41,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 }
 @media (prefers-reduced-motion:reduce){.pin,.pin.show{transition:none!important}}
 h1{font-size:2.3rem;line-height:1.2;margin:.3em 0 .2em;color:#2c5a38}
+@media (max-width:600px){h1{font-size:1.8rem}}
 .sub{font-style:italic;font-size:1.2rem;color:#7a3b22;margin:0 0 1.5em}
 h2{font-size:1.4rem;margin:2em 0 .5em;color:#2c5a38;padding-bottom:.25em;border-bottom:3px solid #1f9fa6;background:linear-gradient(90deg,#c2623a 0,#c2623a 46px,transparent 46px) bottom/100% 3px no-repeat;border-image:none}
 em{color:#7a3b22}
@@ -205,7 +206,7 @@ setTimeout(function(){
  y0=scrollY;pin.classList.add('show');
  addEventListener('scroll',onS,{passive:true});
  t=setTimeout(hide,6000);
-},6800);
+},10000);
 })();
 </script>
 </body>
