@@ -82,6 +82,7 @@ main{margin-bottom:0}body{padding-bottom:84px}
 .contact-trigger:focus-visible,.contact-send:focus-visible,.contact-close:focus-visible,.contact-field input:focus-visible,.contact-field textarea:focus-visible{outline:3px solid #1f9fa6;outline-offset:3px}
 .contact-status{font:14px system-ui,sans-serif;min-height:22px;margin:12px 0 8px}.contact-send:disabled{opacity:.7;cursor:wait}
 .contact-provider{font:12px system-ui,sans-serif;color:#6b5d48;margin:14px 0 0}
+@media (max-width:600px){.contact-trigger:not(.up){visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.contact-trigger{transition:none}}
 </style>
 </head>
@@ -165,6 +166,8 @@ main{margin-bottom:0}body{padding-bottom:84px}
 var d=document.getElementById('contact-dialog'),b=document.getElementById('contact-open'),f=document.getElementById('contact-form'),st=document.getElementById('contact-status'),busy=false;
 if(!d.showModal)return;
 b.hidden=false;
+function up(){b.classList.toggle('up',scrollY>80)}
+addEventListener('scroll',up,{passive:true});up();
 b.addEventListener('click',function(){d.showModal()});
 document.getElementById('contact-close').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
